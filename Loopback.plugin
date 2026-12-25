@@ -1,0 +1,13 @@
+#!name = 本机回环
+#!desc = 将 10.7.0.1 的流量反射回本机，用于在 Loon 开启时访问本机开发服务。访问时用 10.7.0.1:端口 代替 127.0.0.1:端口，导入后需重连一次 Loon。
+#!author = 月婵
+#!loon_version = 3.5.3(1007)
+#!tag = 工具,回环
+#!type = normal
+
+[General]
+ipv6-vif = off
+include-tun = 10.7.0.1/32
+
+[IP Rewrite]
+10.7.0.1 = reflect

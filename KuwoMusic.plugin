@@ -1,0 +1,14 @@
+#!name = 酷我音乐签到
+#!desc = 每天 7:15-23:15 每小时执行一次酷我音乐签到脚本。安装后在插件参数中填写手机号、OCR 与通知开关。
+#!author = 月婵
+#!loon_version = 3.5.1(983)
+#!tag = 签到,酷我音乐
+#!type = normal
+
+[Argument]
+phone = input,,tag=手机号,desc=酷我音乐账号手机号
+ocr = input,,tag=OCR,desc=OCR 相关配置
+notify = switch,true,tag=通知,desc=是否发送签到结果通知
+
+[Script]
+cron "15 7-23/1 * * *" then script("https://raw.githubusercontent.com/ios151/Rewrite/refs/heads/main/kuwotask.js", {${phone}, ${ocr}, ${notify}}) with tag="酷我音乐签到", timeout=120
