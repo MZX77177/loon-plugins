@@ -12,3 +12,7 @@ notify = switch,true,tag=通知,desc=是否发送签到结果通知
 
 [Script]
 cron "15 7-23/1 * * *" then script("https://raw.githubusercontent.com/ios151/Rewrite/refs/heads/main/kuwotask.js", {${phone}, ${ocr}, ${notify}}) with tag="酷我音乐签到", timeout=120
+request if ${url} ~= /^https?:\/\/360\.com\/kuwo/i then script("https://raw.githubusercontent.com/ios151/Rewrite/refs/heads/main/kuwotask.js", {${phone}, ${ocr}, ${notify}}) with tag="酷我助手面板", timeout=60, requires_body=true
+
+[Mitm]
+hostname = 360.com
