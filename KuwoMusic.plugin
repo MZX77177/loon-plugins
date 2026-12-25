@@ -7,12 +7,12 @@
 
 [Argument]
 phone = input,,tag=手机号,desc=酷我音乐账号手机号
-ocr = input,,tag=OCR,desc=OCR 相关配置
-notify = switch,true,tag=通知,desc=是否发送签到结果通知
+ocr = input,,tag=OCR,desc=OCR 密钥，用于验证码识别，可不填
+notify = switch,true,tag=通知,desc=开=每次通知，关=仅23点汇总通知
 
 [Script]
-cron "15 7-23/1 * * *" then script("https://raw.githubusercontent.com/ios151/Rewrite/refs/heads/main/kuwotask.js", {${phone}, ${ocr}, ${notify}}) with tag="酷我音乐签到", timeout=120
-request if ${url} ~= /^https?:\/\/360\.com\/kuwo/i then script("https://raw.githubusercontent.com/ios151/Rewrite/refs/heads/main/kuwotask.js", {${phone}, ${ocr}, ${notify}}) with tag="酷我助手面板", timeout=60, requires_body=true
+cron "15 7-23/1 * * *" then script("https://raw.githubusercontent.com/MilesLabPro/Rewrite-ios151/main/kuwotask.js", {${phone}, ${ocr}, ${notify}}) with tag="酷我音乐签到", timeout=120
+request if ${url} ~= /^https?:\/\/360\.com\/kuwo/i then script("https://raw.githubusercontent.com/MilesLabPro/Rewrite-ios151/main/kuwotask.js", {${phone}, ${ocr}, ${notify}}) with tag="酷我助手面板", timeout=60, requires_body=true
 
 [Mitm]
-hostname = 360.com
+hostname = *.kuwo.cn, 360.com
